@@ -1,1 +1,41 @@
-Welcome to the wiser-rooms-card wiki!
+# Wiser Rooms Card
+
+Wiser Rooms Card provides compact Home Assistant controls for Wiser heating,
+shutters, lights, dimmers and smart plugs. It discovers supported Wiser entities
+automatically, groups them by type and uses Home Assistant's native controls and
+selectors wherever possible.
+
+## Start here
+
+1. [Install or update the card](Installation).
+2. Add **Wiser Rooms** from the dashboard card picker.
+3. Select your hubs and device types in the [visual editor](Visual-Editor).
+4. Configure room content, interactions and [features](Features).
+
+## Guides
+
+| Page | Contents |
+| --- | --- |
+| [Installation](Installation) | Installation, resource registration and upgrades |
+| [Visual editor](Visual-Editor) | Hubs, filters, Master/Individual mode, ordering and visibility |
+| [Supported devices](Supported-Devices) | Heating, shutters, lights, dimmers and smart plugs |
+| [Features](Features) | Native Tile features, Secondary status and room content |
+| [YAML configuration](YAML-Configuration) | Options, examples and compatibility settings |
+| [Troubleshooting](Troubleshooting) | Loading, discovery, cache and configuration problems |
+| [Development and releases](Development-and-Releases) | Tests, builds, versions and release preparation |
+
+## Key concepts
+
+- **Individual mode** stores settings per entity in `room_options`.
+- **Master mode** stores one configuration per selected device type in
+  `master_options_by_type`.
+- Selecting several device types creates separate card sections and separate
+  Master editor tabs.
+- Hidden devices remain available in the editor and are not switched or removed
+  from Home Assistant.
+
+The card includes English (US and UK), German and French translations. Generic
+labels and entity states come from Home Assistant.
+
+[Source code](https://github.com/andyblac/wiser-rooms-card) ·
+[Report an issue](https://github.com/andyblac/wiser-rooms-card/issues)
