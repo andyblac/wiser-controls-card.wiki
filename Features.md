@@ -21,7 +21,7 @@ Add **Secondary status** to show state or attribute values from the selected
 entity or another entity. Clicking it opens more-info for that entity.
 
 ```yaml
-native_features:
+features:
   - type: custom:wiser-secondary-status-feature
     entity: sensor.lounge_temperature
     state_content:

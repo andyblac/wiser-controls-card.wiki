@@ -45,6 +45,17 @@ semantic package version and attaches `wiser-rooms-card.js`.
 
 ## Preparing a stable release
 
+Before preparing the stable release, remove all temporary beta configuration
+migrations, together with their legacy tests and documentation:
+
+- `native_features` and string feature shortcuts
+- `show_controls`
+- Singular `room_type`
+- Single-type `master_options`
+
+Stable builds are deliberately blocked while any migration marker remains in
+the source.
+
 ```sh
 npm test
 npm run build:release

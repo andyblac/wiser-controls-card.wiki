@@ -66,7 +66,7 @@ room_options:
     show_temperatures: true
     show_next_schedule: true
     features_position: inline
-    native_features:
+    features:
       - type: custom:wiser-secondary-status-feature
         entity: climate.lounge_itrv
         state_content:
@@ -90,7 +90,7 @@ master_options_by_type:
       - hvac_action
       - percentage_demand
     features_position: inline
-    native_features:
+    features:
       - type: climate-hvac-modes
       - type: target-temperature
   plugs:
@@ -98,7 +98,7 @@ master_options_by_type:
     hide_state: false
     state_content:
       - state
-    native_features:
+    features:
       - type: toggle
 ```
 
@@ -108,7 +108,7 @@ type's defaults instead of copying another type's settings.
 ## Secondary-status mappings in Master mode
 
 ```yaml
-native_features:
+features:
   - type: custom:wiser-secondary-status-feature
     entities:
       switch.kitchen_wiser_smart_plug_outlet: sensor.kitchen_wiser_smart_plug_power
@@ -119,9 +119,9 @@ native_features:
 
 Entity mappings are scoped to rooms of the active Master type.
 
-## Legacy controls
+## Beta configuration migration
 
-Older configurations remain supported:
+Older beta configurations may contain string shortcuts:
 
 ```yaml
 features:
@@ -130,5 +130,13 @@ features:
   - advance
 ```
 
-An empty `native_features` list or `show_controls: false` hides controls. Legacy
-settings are translated to the corresponding native features when required.
+They may also store Home Assistant feature objects under `native_features`.
+The card continues to read both beta formats and converts them to native feature
+objects under `features` when the visual editor next saves the card.
+
+Other beta aliases currently accepted are singular `room_type`, single-type
+`master_options`, and `show_controls`. They are scheduled for removal before the
+stable release; use `room_types`, `master_options_by_type`, and `features`
+instead.
+
+An empty `features` list or `show_controls: false` hides controls.
