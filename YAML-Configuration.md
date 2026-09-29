@@ -16,14 +16,12 @@ type: custom:wiser-rooms-card
 | `title` | Card title. Use an empty string for type-only headings |
 | `room_columns` | Devices per row, from 1 to 6 |
 | `hubs` | Wiser config-entry IDs to include; omit for all hubs |
-| `room_type` | Legacy single filter: `all`, `heating`, `shutters`, `lights` or `plugs` |
 | `room_types` | One or more selected device types |
 | `entities` | Explicit entity selection and order |
 | `excluded_entities` | Entities hidden from this card |
 | `room_order` | Detected entities in display order |
 | `room_configuration` | `master` for per-type Master settings; omit for Individual |
 | `room_options` | Individual settings keyed by entity ID |
-| `master_options` | Backwards-compatible single-type Master settings |
 | `master_options_by_type` | Master settings keyed by device type |
 
 ## Multiple types
@@ -119,24 +117,37 @@ features:
 
 Entity mappings are scoped to rooms of the active Master type.
 
-## Beta configuration migration
+## Breaking changes in 0.1.1
 
-Older beta configurations may contain string shortcuts:
+The stable release removes temporary configuration aliases used by beta builds.
+Update manually maintained YAML before upgrading:
+
+- Replace singular `room_type` with a `room_types` list. Omit `room_types` to
+  show every supported type.
+- Move single-type `master_options` beneath the relevant key in
+  `master_options_by_type`.
+- Rename `native_features` to `features`.
+- Replace string feature shortcuts with Home Assistant feature objects.
+- Replace `show_controls: false` with an empty `features: []` list.
+
+For example, replace:
 
 ```yaml
-features:
-  - modes
-  - temperature
-  - advance
+room_type: heating
+master_options:
+  native_features:
+    - type: climate-hvac-modes
+show_controls: false
 ```
 
-They may also store Home Assistant feature objects under `native_features`.
-The card continues to read both beta formats and converts them to native feature
-objects under `features` when the visual editor next saves the card.
+with:
 
-Other beta aliases currently accepted are singular `room_type`, single-type
-`master_options`, and `show_controls`. They are scheduled for removal before the
-stable release; use `room_types`, `master_options_by_type`, and `features`
-instead.
+```yaml
+room_types:
+  - heating
+master_options_by_type:
+  heating:
+    features: []
+```
 
-An empty `features` list or `show_controls: false` hides controls.
+An empty `features` list hides controls.
