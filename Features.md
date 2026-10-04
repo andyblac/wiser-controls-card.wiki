@@ -35,6 +35,10 @@ room of the active type.
 Enable **Show state labels** to display values as `Label: value`. When the primary
 state is hidden, Secondary status moves into the freed primary-state row.
 
+When labels are hidden, hover a primary or secondary status value to see the
+label of its source field, such as **Current temperature**, **Target
+temperature**, **Current action** or **Percentage demand**.
+
 Secondary status is pinned before normal controls and appears in the room header;
 it does not consume a bottom feature row.
 

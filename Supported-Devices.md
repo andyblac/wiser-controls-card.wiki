@@ -38,8 +38,9 @@ Lights support on/off and brightness where available. Their section includes
 
 Appliances currently include Wiser smart plugs. They show schedule information
 and a Toggle control. When a related Wiser power sensor is available, live power
-usage replaces On/Off as the prominent reading. Values at or above 1000 W are
-shown in kW to two decimal places, such as `1.36kW`.
+usage is the prominent reading while the appliance is on. An appliance that is
+off shows **Off** instead of `0W`. Values at or above 1000 W are shown in kW to
+two decimal places, such as `1.36kW`.
 
 The section includes **All off**, and scheduled devices can use **Resume
 schedules**.
