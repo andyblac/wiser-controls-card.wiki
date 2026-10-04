@@ -1,14 +1,14 @@
-# Wiser Rooms Card
+# Wiser Controls Card
 
-Wiser Rooms Card provides compact Home Assistant controls for Wiser heating,
-shutters, lights, dimmers and smart plugs. It discovers supported Wiser entities
+Wiser Controls Card provides compact Home Assistant controls for Wiser heating,
+shutters, lights, dimmers and appliances. It discovers supported Wiser entities
 automatically, groups them by type and uses Home Assistant's native controls and
 selectors wherever possible.
 
 ## Start here
 
 1. [Install or update the card](Installation).
-2. Add **Wiser Rooms** from the dashboard card picker.
+2. Add **Wiser Controls** from the dashboard card picker.
 3. Select your hubs and device types in the [visual editor](Visual-Editor).
 4. Configure room content, interactions and [features](Features).
 
@@ -26,7 +26,7 @@ selectors wherever possible.
 
 ## Key concepts
 
-- **Individual mode** stores settings per entity in `room_options`.
+- **Individual mode** stores settings per entity in `device_options`.
 - **Master mode** stores one configuration per selected device type in
   `master_options_by_type`.
 - Selecting several device types creates separate card sections and separate
@@ -34,8 +34,11 @@ selectors wherever possible.
 - Hidden devices remain available in the editor and are not switched or removed
   from Home Assistant.
 
+Heating includes schedule, override and whole-home boost actions. Appliances can
+show live power usage when the Wiser device exposes a related power sensor.
+
 The card includes English (US and UK), German and French translations. Generic
 labels and entity states come from Home Assistant.
 
-[Source code](https://github.com/andyblac/wiser-rooms-card) ·
-[Report an issue](https://github.com/andyblac/wiser-rooms-card/issues)
+[Source code](https://github.com/andyblac/wiser-controls-card) ·
+[Report an issue](https://github.com/andyblac/wiser-controls-card/issues)

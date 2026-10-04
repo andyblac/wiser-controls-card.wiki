@@ -1,6 +1,6 @@
 # Visual editor
 
-Open the dashboard editor and select the Wiser Rooms card to configure it.
+Open the dashboard editor and select the Wiser Controls card to configure it.
 
 ## General settings
 
@@ -11,11 +11,16 @@ Open the dashboard editor and select the Wiser Rooms card to configure it.
 - **Hubs** selects one or more detected Wiser config entries. All detected hubs
   are selected by default.
 
+The standalone dashboard-card editor has one **Devices per row** setting. Wiser
+panel settings store separate desktop and mobile values: the editor shows only
+the setting for the current viewport, and mobile defaults to one device per row.
+
 ## Device types
 
-Use **All / Heating / Shutters / Lights / Smart plugs** to select one or several
+Use **All / Heating / Shutters / Lights / Appliances** to select one or several
 types. Multiple types appear as separate sections, each with its own status and
-bulk actions.
+bulk actions. Master tabs follow the same order as the sections rendered in the
+card, rather than being sorted independently.
 
 ## Configuration modes
 
@@ -28,7 +33,7 @@ display order.
 ### Master
 
 Master mode applies one configuration to every entity of a type. When several
-types are selected, named tabs such as **Heating** and **Smart plugs** appear.
+types are selected, named tabs such as **Heating** and **Appliances** appear.
 Each tab has an independent Master configuration and preview.
 
 Adding a type creates a clean Master configuration using that type's defaults;
@@ -39,9 +44,9 @@ Switching from Individual to Master uses an entity of the same type to initialis
 that type. Switching back expands each type's Master configuration into
 individual entity settings.
 
-## Hide rooms
+## Hide devices
 
-In Master mode, **Hide rooms** selects entities that should not be rendered.
+In Master mode, **Hide devices** selects entities that should not be rendered.
 Hiding an entity changes only this card. It does not disable or control the
 entity in Home Assistant.
 

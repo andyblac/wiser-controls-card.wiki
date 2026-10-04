@@ -11,6 +11,11 @@ include Schedule/Auto, Manual/Heat, Cool, Off, target temperature and presets.
 
 - **Follow schedule** returns eligible rooms to Auto and cancels active overrides.
 - **Cancel overrides** targets eligible overridden or boosted rooms.
+- **Boost all** offers 30-minute, one-hour, two-hour and three-hour presets and
+  applies the selected duration only to eligible heating rooms. While rooms are
+  boosted it becomes **Cancel all**, shows the next boost countdown and cancels
+  only boosted rooms. The normal **Cancel overrides** action returns after all
+  boosts are cleared.
 - **All off** places every available, shown heating room into Wiser's normal Off
   mode. Wiser frost protection remains active.
 - Hot water and entities from other integrations are never included.
@@ -29,10 +34,14 @@ the entity. The section action is **Close all**. Scheduled shutters can also use
 Lights support on/off and brightness where available. Their section includes
 **All off**, and scheduled devices can use **Resume schedules**.
 
-## Smart plugs
+## Appliances
 
-Smart plugs show their current state, schedule information and Toggle control.
-Their section includes **All off**, and scheduled devices can use **Resume
+Appliances currently include Wiser smart plugs. They show schedule information
+and a Toggle control. When a related Wiser power sensor is available, live power
+usage replaces On/Off as the prominent reading. Values at or above 1000 W are
+shown in kW to two decimal places, such as `1.36kW`.
+
+The section includes **All off**, and scheduled devices can use **Resume
 schedules**.
 
 ## Availability and safety

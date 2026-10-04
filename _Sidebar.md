@@ -1,4 +1,4 @@
-**Wiser Rooms Card**
+**Wiser Controls Card**
 
 - [Home](Home)
 - [Installation](Installation)

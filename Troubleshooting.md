@@ -2,7 +2,7 @@
 
 ## Card not found
 
-Confirm that `/wiser/wiser-rooms-card.js` is registered as a JavaScript module
+Confirm that `/wiser/wiser-controls-card.js` is registered as a JavaScript module
 when resources are managed manually. Restart Home Assistant and hard-refresh the
 browser after installation.
 
@@ -17,13 +17,27 @@ The frontend can retain an older JavaScript bundle. Try, in order:
 5. Confirm the version displayed at the bottom of the visual editor.
 
 Local `-dev.N` builds are test assets. Published beta updates compare published
-versions such as `0.1.1-beta.2` and `0.1.1-beta.3`.
+versions such as `0.1.2-beta.2` and `0.1.2-beta.3`.
+
+## Controls update does not appear after the rename
+
+Install the **Wiser Frontend Panel Config** update first. It replaces the old
+Rooms registry entry with the Controls repository and filename. Check for
+updates again; **Wiser Controls Card** should then be offered. The previous
+`wiser-rooms-card.js` bundle is recognised as the installed legacy version.
+
+## Dashboard resource listed more than once
+
+Early rename testing could leave two identical Controls resource entries. It is
+safe to choose **Clear the extra copies, keep the most recent** in Spook. Current
+integration builds serialise resource registration and automatically remove
+duplicate current or legacy Wiser resources.
 
 ## Devices are missing
 
 - Confirm the entity belongs to the Wiser integration and is enabled.
 - Check the selected Hubs and device-type buttons.
-- Check **Hide rooms**, `excluded_entities` and any explicit `entities` list.
+- Check **Hide devices**, `excluded_entities` and any explicit `entities` list.
 - New devices appear automatically only when an explicit `entities` list is not
   limiting the card.
 
@@ -51,7 +65,7 @@ Remove and re-add the affected type to discard an older retained configuration.
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/andyblac/wiser-rooms-card/issues) with:
+Open an [issue](https://github.com/andyblac/wiser-controls-card/issues) with:
 
 - Card and Home Assistant versions
 - Relevant card YAML

@@ -10,7 +10,7 @@ Typical defaults are:
 - Heating: HVAC modes, target temperature and climate presets
 - Shutters: open/close and position
 - Lights: Toggle and brightness
-- Smart plugs: Toggle
+- Appliances: Toggle
 
 Features can be reordered, edited or removed. **Bottom** stacks them beneath the
 header. **Inline** places them in columns below the header.
@@ -66,5 +66,5 @@ localisation.
 ## Interactions
 
 Card and icon tap actions are available by default. Add hold or double-tap
-actions as needed. Card tap defaults to More info. Light and smart-plug icon taps
+actions as needed. Card tap defaults to More info. Light and appliance icon taps
 default to Toggle; other icon taps default to More info.
