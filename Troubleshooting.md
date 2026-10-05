@@ -16,8 +16,8 @@ The frontend can retain an older JavaScript bundle. Try, in order:
 4. Test in a private browser window.
 5. Confirm the version displayed at the bottom of the visual editor.
 
-Local `-dev.N` builds are test assets. Published beta updates compare published
-versions such as `0.1.2-beta.2` and `0.1.2-beta.3`.
+Local `-dev.N` builds are test assets. Published beta updates omit the trailing
+development component; stable releases use versions such as `0.5.0`.
 
 ## Controls update does not appear after the rename
 
@@ -41,6 +41,10 @@ duplicate current or legacy Wiser resources.
 - New devices appear automatically only when an explicit `entities` list is not
   limiting the card.
 
+For a multi-hub card, also check that the entity is configured under the correct
+`hub_configs` item. Entity IDs, ordering and device options are scoped to their
+owning hub.
+
 ## Controls or feature editor are unavailable
 
 The feature editor relies on Home Assistant's native Tile components. Update Home
@@ -48,11 +52,13 @@ Assistant and reload the browser. Unavailable entities cannot be controlled.
 
 ## Secondary status causes a configuration error
 
-Use a list for `state_content`, even when showing one item:
+Secondary status now uses its own setting rather than an item in `features`. Use
+a list for `state_content`, even when showing one item:
 
 ```yaml
-state_content:
-  - state
+secondary_status:
+  state_content:
+    - state
 ```
 
 Current builds also normalise a single scalar value automatically. In Master

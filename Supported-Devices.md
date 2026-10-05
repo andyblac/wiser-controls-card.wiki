@@ -21,7 +21,12 @@ include Schedule/Auto, Manual/Heat, Cool, Off, target temperature and presets.
 - Hot water and entities from other integrations are never included.
 
 Passive rooms show their target range and open Home Assistant's full controls for
-range adjustment.
+range adjustment. Rooms that expose the related Wiser Passive mode switch can
+also use the Passive mode feature to toggle it from the card.
+
+For hubs with multiple hydronic channels, Heating can optionally be divided into
+one section per channel. Heating entities and actuators without channel metadata
+remain supported and appear in a **No channel** section.
 
 ## Shutters
 

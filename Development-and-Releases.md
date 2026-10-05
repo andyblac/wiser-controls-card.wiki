@@ -25,9 +25,9 @@ suffix in `package.json`.
 
 Examples:
 
-- `0.1.2-beta.4-dev.9` → `0.1.2-beta.4-dev.10`
-- `0.1.2-beta.3` → `0.1.2-beta.4-dev.1`
-- `0.1.2` → `0.1.3-dev.1`
+- `0.5.1-beta.1-dev.9` → `0.5.1-beta.1-dev.10`
+- `0.5.1-beta.1` → `0.5.1-beta.2-dev.1`
+- `0.5.0` → `0.5.1-beta.1-dev.1`
 
 ## Preparing a beta or development release
 
@@ -37,10 +37,10 @@ npm run build
 ```
 
 For a beta development version, the normal build removes the trailing dev
-component. For example, `0.1.2-beta.4-dev.10` becomes `0.1.2-beta.4`.
+component. For example, `0.5.1-beta.1-dev.10` becomes `0.5.1-beta.1`.
 
 Commit the generated package version and create the matching tag, such as
-`v0.1.2-beta.4`. The release workflow rejects a tag that does not match the
+`v0.5.1-beta.1`. The release workflow rejects a tag that does not match the
 semantic package version and attaches `wiser-controls-card.js`.
 
 ## Preparing a stable release
@@ -53,14 +53,14 @@ npm run build:release
 ```
 
 A stable release build removes the beta and development suffix. For example,
-`0.1.2-beta.4-dev.10` becomes `0.1.2`.
+`0.5.0-beta.4-dev.10` becomes `0.5.0`.
 
 ## Resource URL
 
 Build output reports the cache-busting dashboard resource URL, for example:
 
 ```text
-/wiser/wiser-controls-card.js?v=0.1.2-beta.4-dev.10
+/wiser/wiser-controls-card.js?v=0.5.1-beta.1-dev.1
 ```
 
 The Wiser integration can consume the built or published asset from this

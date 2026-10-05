@@ -10,6 +10,12 @@ Open the dashboard editor and select the Wiser Controls card to configure it.
   width in Home Assistant's Layout tab when using several columns.
 - **Hubs** selects one or more detected Wiser config entries. All detected hubs
   are selected by default.
+- **Split devices by hub** displays a separate card for every selected hub. Each
+  hub keeps its own visibility, order, configuration mode and device options.
+
+When several hubs are selected, hub tabs appear below the general settings.
+Choose a tab before editing devices. The settings below the tabs apply only to
+that hub.
 
 The standalone dashboard-card editor has one **Devices per row** setting. Wiser
 panel settings store separate desktop and mobile values: the editor shows only
@@ -22,13 +28,18 @@ types. Multiple types appear as separate sections, each with its own status and
 bulk actions. Master tabs follow the same order as the sections rendered in the
 card, rather than being sorted independently.
 
+When a hub exposes more than one hydronic heating channel, **Split heating by
+channel** can divide its Heating section into one subsection per channel. Rooms
+and actuators without a channel use a **No channel** subsection.
+
 ## Configuration modes
 
 ### Individual
 
-Each detected entity has its own numbered tab. Select a tab to configure only
-that entity. The eye button changes visibility and the arrow buttons change the
-display order.
+Each detected entity has a named tab in a row for its device type. Select a tab
+to configure only that entity. The eye button changes visibility and the arrow
+buttons change display order within that type. Chevrons scroll a tab row when it
+does not fit in the editor.
 
 ### Master
 
@@ -46,16 +57,28 @@ individual entity settings.
 
 ## Hide devices
 
-In Master mode, **Hide devices** selects entities that should not be rendered.
-Hiding an entity changes only this card. It does not disable or control the
-entity in Home Assistant.
+Use the eye button beside the active device tab to show or hide it. Hiding an
+entity changes only this card; it does not disable or control the entity in Home
+Assistant. Hidden tabs remain available and use a struck-through label. A hidden
+device is still rendered in the preview while its tab is selected.
 
 ## Panels
 
 - **Content** controls the name, icon, colour, primary state, readings and
   schedule text.
+- **Secondary status** displays state or attribute content from the room or a
+  related entity. It is separate from normal Tile features.
 - **Interactions** provides Home Assistant's Tile interaction controls.
 - **Features** uses Home Assistant's native Tile feature editor and controls
   feature placement.
 
-The preview shows one entity for the active Individual room or Master type.
+## Preview
+
+With hub splitting disabled, the preview shows only the selected device. With
+hub splitting enabled, every hub is shown with one representative device for
+each available device type. Selecting another device replaces the representative
+for its type. This includes hidden devices while they are selected.
+
+The Wiser panel already has hub tabs. Its settings cog opens the configuration
+for the currently selected panel hub, so it does not add another set of hub tabs
+inside the dialog.

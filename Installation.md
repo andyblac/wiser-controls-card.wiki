@@ -60,8 +60,9 @@ the updated registry and exposes any newly discovered or renamed card update.
 The registry update writes the new definitions to the integration's
 `frontend/cards.json` and keeps a runtime copy in Home Assistant storage.
 
-Development versions such as `0.1.2-beta.4-dev.1` are local test builds.
-Published beta releases use versions such as `0.1.2-beta.3`.
+Development versions such as `0.5.1-beta.1-dev.1` are local test builds.
+Published beta releases omit the trailing `-dev.N` component. Stable releases
+use versions such as `0.5.0`.
 
 ## Migrating from Wiser Rooms Card
 
@@ -74,3 +75,18 @@ accepted and normalised when loaded.
 The bundled updater recognises `wiser-rooms-card.js` as the previous Controls
 asset, so an installed Rooms beta can update directly to the renamed Controls
 release.
+
+## Upgrading to 0.5.0
+
+Version 0.5.0 introduces independent `hub_configs` for multi-hub cards and moves
+Secondary status out of the normal Tile `features` list. Open and save existing
+cards in the visual editor to apply these migrations. If YAML is maintained
+manually, review the generated configuration in the code editor before copying
+it back to the dashboard.
+
+After upgrading, hard-refresh the browser. For manually versioned resources,
+use:
+
+```text
+/wiser/wiser-controls-card.js?v=0.5.0
+```

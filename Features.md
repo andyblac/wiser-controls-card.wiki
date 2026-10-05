@@ -17,15 +17,15 @@ header. **Inline** places them in columns below the header.
 
 ## Secondary status
 
-Add **Secondary status** to show state or attribute values from the selected
-entity or another entity. Clicking it opens more-info for that entity.
+Open the separate **Secondary status** editor section to show state or attribute
+values from the selected entity or another entity. Clicking the rendered status
+opens more-info for that entity.
 
 ```yaml
-features:
-  - type: custom:wiser-secondary-status-feature
-    entity: sensor.lounge_temperature
-    state_content:
-      - state
+secondary_status:
+  entity: sensor.lounge_temperature
+  state_content:
+    - state
 ```
 
 The entity is optional. Without it, Secondary status follows the room being
@@ -42,6 +42,11 @@ temperature**, **Current action** or **Percentage demand**.
 Secondary status is pinned before normal controls and appears in the room header;
 it does not consume a bottom feature row.
 
+Configurations created by older builds may contain
+`custom:wiser-secondary-status-feature` in `features`. The visual editor migrates
+that entry to `secondary_status`; new configurations should use the dedicated
+setting shown above.
+
 ## Next schedule
 
 **Next schedule** adds a calendar action that advances an eligible heating room
@@ -52,6 +57,18 @@ to its next schedule period. The normal schedule text remains in the room header
 Override end time is available as a header feature and as Secondary-status state
 content. It displays the calculated end time and remaining duration when an
 override or boost is active.
+
+## Passive mode
+
+**Passive mode** is available for Wiser heating rooms that expose a related
+Passive mode switch. It toggles that switch directly from the card. When the
+room heating mode is Off, an enabled Passive mode button uses the normal inactive
+grey appearance rather than the active heating colour.
+
+```yaml
+features:
+  - type: custom:wiser-passive-mode-feature
+```
 
 ## Content
 
