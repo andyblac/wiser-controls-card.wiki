@@ -71,6 +71,9 @@ options should remain in the configuration for the hub that owns them. Set
 `split_hubs: false`, or omit it, to combine the configured hubs into one card
 while retaining their independent settings.
 
+The card and Wiser panel use this same per-hub structure. The visual editor only
+saves values that differ from defaults.
+
 ## Multiple types
 
 ```yaml

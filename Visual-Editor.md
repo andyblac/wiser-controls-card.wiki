@@ -38,8 +38,8 @@ and actuators without a channel use a **No channel** subsection.
 
 Each detected entity has a named tab in a row for its device type. Select a tab
 to configure only that entity. The eye button changes visibility and the arrow
-buttons change display order within that type. Chevrons scroll a tab row when it
-does not fit in the editor.
+buttons change display order within that type. Navigation chevrons appear only
+when more tabs are available outside the visible row.
 
 ### Master
 
@@ -62,22 +62,33 @@ entity changes only this card; it does not disable or control the entity in Home
 Assistant. Hidden tabs remain available and use a struck-through label. A hidden
 device is still rendered in the preview while its tab is selected.
 
+## Multiple hubs
+
+When more than one hub is selected, each hub has its own editor tab. Visibility,
+device order, Individual options and Master options belong only to that hub.
+Saving panel settings keeps the currently selected hub tab active.
+
+**Split devices by hub** renders a separate card for each hub. When disabled,
+devices from the selected hubs are combined into one card while retaining their
+per-hub configuration.
+
 ## Panels
 
 - **Content** controls the name, icon, colour, primary state, readings and
   schedule text.
-- **Secondary status** displays state or attribute content from the room or a
-  related entity. It is separate from normal Tile features.
+- **Secondary status** shows selected state or attribute values from the device
+  or another entity directly in the card header. It is separate from normal
+  Tile features.
 - **Interactions** provides Home Assistant's Tile interaction controls.
 - **Features** uses Home Assistant's native Tile feature editor and controls
   feature placement.
 
 ## Preview
 
-With hub splitting disabled, the preview shows only the selected device. With
-hub splitting enabled, every hub is shown with one representative device for
-each available device type. Selecting another device replaces the representative
-for its type. This includes hidden devices while they are selected.
+The preview shows one representative device from every available section. Each
+section remembers its last selected device, including when moving between hub
+tabs. Hidden devices remain available in the preview and are marked with a
+diagonal **HIDDEN** watermark.
 
 The Wiser panel already has hub tabs. Its settings cog opens the configuration
 for the currently selected panel hub, so it does not add another set of hub tabs

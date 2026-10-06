@@ -39,10 +39,8 @@ When labels are hidden, hover a primary or secondary status value to see the
 label of its source field, such as **Current temperature**, **Target
 temperature**, **Current action** or **Percentage demand**.
 
-Secondary status is pinned before normal controls and appears in the room header;
-it does not consume a bottom feature row.
-
-Configurations created by older builds may contain
+Secondary status is rendered directly in the room header and does not consume a
+native feature row. Configurations created by older builds may contain
 `custom:wiser-secondary-status-feature` in `features`. The visual editor migrates
 that entry to `secondary_status`; new configurations should use the dedicated
 setting shown above.
